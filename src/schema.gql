@@ -1,0 +1,305 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuthResponse {
+  accessToken: String
+  code: Int!
+  message: String!
+  success: Boolean!
+  user: User
+}
+
+type Bid {
+  _id: ID!
+  bidNo: Int!
+  bidValue: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type BidHistory {
+  amount: Int!
+  team: Team!
+  timestamp: DateTime!
+}
+
+type BidLog {
+  _id: ID!
+  bids: [BidHistory!]
+  createdAt: DateTime!
+  endTime: DateTime
+  player: Player!
+  soldPrice: Int
+  startTime: DateTime
+  status: String!
+  team: Team
+  updatedAt: DateTime!
+}
+
+type BulkResetPasswordResponse {
+  code: Int!
+  data: BulkResetPasswords!
+  message: String!
+  success: Boolean!
+}
+
+type BulkResetPasswords {
+  failed: [String!]!
+  failedCount: Int!
+  success: [String!]!
+  successCount: Int!
+}
+
+input CreateBidInput {
+  bidNo: Int!
+  bidValue: Int!
+}
+
+input CreateBidLogInput {
+  playerId: String!
+  status: String! = "PENDING"
+}
+
+input CreatePlayerInput {
+  basePrice: Int
+  name: String!
+  rollNo: String!
+  stats: JSON
+  url: String
+}
+
+input CreateTeamInput {
+  balance: Int! = 0
+  metaData: JSONObject
+  name: String!
+  password: String!
+  slogan: String
+  url: String
+}
+
+input CreateUserInput {
+  name: String!
+  password: String!
+  role: Role! = USER
+  rollNo: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input FilterPlayerInput {
+  isSold: Boolean
+  isUnsold: Boolean
+  maxPrice: Int
+  minPrice: Int
+  search: String
+  teamId: String
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
+"""
+The `JSONObject` scalar type represents JSON objects as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSONObject
+
+input LoginInput {
+  password: String!
+  rollNo: String!
+}
+
+type Mutation {
+  bulkPasswordReset(input: ResetPasswordInput!): BulkResetPasswordResponse!
+  createBid(createBidInput: CreateBidInput!): Bid!
+  createBidLog(createBidLogInput: CreateBidLogInput!): BidLog!
+  createPlayer(createPlayerInput: CreatePlayerInput!): Player!
+  createTeam(createTeamInput: CreateTeamInput!): Team!
+  createUser(createUserInput: CreateUserInput!): User!
+  directSellPlayer(amount: Float!, playerId: ID!, teamId: ID!): Player!
+  login(loginInput: LoginInput!): AuthResponse!
+  removeBid(id: ID!): Bid!
+  removePlayer(id: ID!): Player!
+  removeTeam(id: ID!): Team!
+  removeUser(id: ID!): User!
+  resetMyPassword(input: ResetMyPasswordInput!): ResetMyPasswordResponse!
+  undoSoldPlayer(playerId: ID!): Boolean!
+  updateBid(updateBidInput: UpdateBidInput!): Bid!
+  updateBidLog(updateBidLogInput: UpdateBidLogInput!): BidLog!
+  updatePlayer(updatePlayerInput: UpdatePlayerInput!): Player!
+  updateTeam(updateTeamInput: UpdateTeamInput!): Team!
+  updateUser(updateUserInput: UpdateUserInput!): User!
+}
+
+type PaginatedBidLogResponse {
+  code: Int!
+  currentPage: Int!
+  data: [BidLog!]
+  limit: Int!
+  message: String!
+  success: Boolean!
+  totalItems: Int!
+  totalPages: Int!
+}
+
+type PaginatedBidResponse {
+  code: Int!
+  currentPage: Int!
+  data: [Bid!]
+  limit: Int!
+  message: String!
+  success: Boolean!
+  totalItems: Int!
+  totalPages: Int!
+}
+
+type PaginatedPlayerResponse {
+  code: Int!
+  currentPage: Int!
+  data: [Player!]
+  limit: Int!
+  message: String!
+  success: Boolean!
+  totalItems: Int!
+  totalPages: Int!
+}
+
+type PaginatedTeamResponse {
+  code: Int!
+  currentPage: Int!
+  data: [Team!]
+  limit: Int!
+  message: String!
+  success: Boolean!
+  totalItems: Int!
+  totalPages: Int!
+}
+
+input PaginationInput {
+  limit: Int! = 10
+  page: Int! = 1
+}
+
+type Player {
+  _id: ID!
+  basePrice: Int!
+  createdAt: DateTime!
+  isSold: Boolean!
+  isUnsold: Boolean!
+  name: String!
+  rollNo: String!
+  soldPrice: Int!
+  stats: JSON!
+  team: Team
+  updatedAt: DateTime!
+  url: String
+}
+
+type Query {
+  Hello: String!
+  bid(id: ID!): Bid!
+  bidLog(id: ID!): BidLog!
+  bidLogs(paginationInput: PaginationInput!): PaginatedBidLogResponse!
+  bids(paginationInput: PaginationInput!): PaginatedBidResponse!
+  getHighestBidPlayer: Player
+  me: User!
+  players(filterInput: FilterPlayerInput, paginationInput: PaginationInput!): PaginatedPlayerResponse!
+  team(id: ID!): Team!
+  teams(paginationInput: PaginationInput!): PaginatedTeamResponse!
+  users: [User!]!
+  whoAmI: User!
+}
+
+input ResetMyPasswordInput {
+  newPassword: String!
+  oldPassword: String!
+}
+
+type ResetMyPasswordResponse {
+  code: Int!
+  message: String!
+  success: Boolean!
+}
+
+input ResetPasswordInput {
+  userIds: [ID!]!
+}
+
+enum Role {
+  ADMIN
+  TEAM
+  USER
+}
+
+type Team {
+  _id: ID!
+  createdAt: DateTime!
+  metaData: JSON
+  name: String!
+  players: [Player!]
+  purse: Int!
+  slogan: String
+  updatedAt: DateTime!
+  url: String
+}
+
+input UpdateBidInput {
+  bidNo: Int
+  bidValue: Int
+  id: ID!
+}
+
+input UpdateBidLogInput {
+  endTime: DateTime
+  id: String!
+  playerId: String
+  soldPrice: Int
+  startTime: DateTime
+  status: String = "PENDING"
+  teamId: String
+}
+
+input UpdatePlayerInput {
+  _id: ID!
+  basePrice: Int
+  isSold: Boolean
+  isUnsold: Boolean
+  name: String
+  rollNo: String
+  soldPrice: Int
+  stats: JSON
+  teamId: String
+  url: String
+}
+
+input UpdateTeamInput {
+  balance: Int = 0
+  id: String!
+  metaData: JSONObject
+  name: String
+  password: String
+  slogan: String
+  url: String
+}
+
+input UpdateUserInput {
+  _id: String!
+  name: String
+  password: String
+  role: Role = USER
+  rollNo: String
+}
+
+type User {
+  _id: ID!
+  createdAt: DateTime!
+  name: String!
+  role: Role!
+  rollNo: String!
+  updatedAt: DateTime!
+}
